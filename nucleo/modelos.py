@@ -914,10 +914,12 @@ def gerar_html(modelo, vals):
 
 
 def gerar_pdf(modelo, vals):
+    import pathlib
     import shutil
     import subprocess
     import tempfile
-    navegador = next((n for n in NAVEGADORES if os.path.exists(n)), None)
+    navegador = next((n for n in NAVEGADORES if os.path.exists(n)), None) or next(
+        (shutil.which(n) for n in ("chromium", "chromium-browser", "google-chrome", "microsoft-edge") if shutil.which(n)), None)
     if not navegador:
         raise ErroModelo("Para gerar PDF é preciso ter o Microsoft Edge ou o Google Chrome instalado neste computador.")
     pasta = tempfile.mkdtemp(prefix="contrato_pdf_")
@@ -927,9 +929,10 @@ def gerar_pdf(modelo, vals):
         with open(origem, "w", encoding="utf-8") as f:
             f.write(gerar_html(modelo, vals))
         try:
+            extras = [] if os.name == "nt" else ["--no-sandbox", "--disable-dev-shm-usage"]  # Linux em contêiner
             subprocess.run([navegador, "--headless=new", "--disable-gpu", "--no-pdf-header-footer", "--no-first-run",
-                            "--disable-extensions", f"--user-data-dir={os.path.join(pasta, 'perfil')}",
-                            f"--print-to-pdf={destino}", "file:///" + origem.replace("\\", "/")],
+                            "--disable-extensions", *extras, f"--user-data-dir={os.path.join(pasta, 'perfil')}",
+                            f"--print-to-pdf={destino}", pathlib.Path(origem).as_uri()],
                            capture_output=True, timeout=120)
         except subprocess.TimeoutExpired:
             raise ErroModelo("O navegador demorou demais para gerar o PDF. Tente de novo.")
