@@ -1,0 +1,8 @@
+.git
+dados/*
+!dados/modelos/
+exemplo_contratos/
+__pycache__/
+*.pyc
+*.zip
+*.bat

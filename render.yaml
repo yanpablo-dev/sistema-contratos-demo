@@ -1,0 +1,9 @@
+# Demonstração online no Render (plano gratuito): https://render.com
+# Empresas e documentos fictícios; as alterações feitas na demonstração somem a cada reinício.
+services:
+  - type: web
+    name: sistema-contratos-demo
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/estado
