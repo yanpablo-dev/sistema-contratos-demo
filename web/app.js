@@ -2101,7 +2101,7 @@ function ligarEventos() {
   ligarEventos();
   try {
     await carregarTudo();
-    if (!st.estado.acesso_local && !nomeUsuario()) { await perguntarNome(); await carregarEstado(); }
+    if (!st.estado.acesso_local && !st.estado.demo_online && !nomeUsuario()) { await perguntarNome(); await carregarEstado(); }
     if (st.estado.analise.rodando) acompanhar();
   } catch (e) {
     toast("Não foi possível falar com o servidor: " + e.message, "erro");

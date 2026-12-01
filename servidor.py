@@ -26,6 +26,9 @@ from nucleo.config import PASTA_WEB  # noqa: E402
 
 SESSAO = {"token": None, "email": None, "desde": None}
 MODO = {"rede": False, "enderecos": []}
+# Demonstração pública na internet (ex.: Render): integrações externas e troca de pastas ficam desativadas
+DEMO_ONLINE = os.environ.get("CONTRATOS_DEMO_ONLINE") == "1"
+ROTAS_BLOQUEADAS_DEMO = ("/api/contask/", "/api/autentique/", "/api/config")
 USUARIO = os.environ.get("USERNAME") or os.environ.get("USER") or "desconhecido"
 
 
@@ -359,6 +362,8 @@ class Manipulador(BaseHTTPRequestHandler):
         """Nome de quem está usando: o próprio Windows (local) ou o nome informado na tela (rede)."""
         if self._local():
             return USUARIO
+        if DEMO_ONLINE:
+            return "Visitante da demonstração"
         nome = unquote(self.headers.get("X-Usuario") or "").strip()[:60] or "sem nome"
         return f"{nome} ({self.client_address[0]})"
 
@@ -392,6 +397,7 @@ class Manipulador(BaseHTTPRequestHandler):
                     "usuario": self._usuario(),
                     "acesso_local": self._local(),
                     "modo_rede": MODO["rede"],
+                    "demo_online": DEMO_ONLINE,
                     "enderecos_rede": MODO["enderecos"],
                     "config": cfg,
                     "empresas": _status_empresas(),
@@ -490,6 +496,8 @@ class Manipulador(BaseHTTPRequestHandler):
         if not self._origem_ok():
             return self._erro("Origem não permitida", 403)
         rota = urlparse(self.path).path
+        if DEMO_ONLINE and rota.startswith(ROTAS_BLOQUEADAS_DEMO):
+            return self._erro("Na demonstração online esta operação está desativada.", 403)
         try:
             cfg = config.carregar()
             if rota == "/api/analisar":
@@ -741,8 +749,8 @@ def _ips_locais():
 
 def main():
     cfg = config.carregar()
-    porta = int(cfg.get("porta") or 8765)
-    rede = "--rede" in sys.argv
+    porta = int(os.environ.get("PORT") or cfg.get("porta") or 8765)
+    rede = "--rede" in sys.argv or DEMO_ONLINE
     url = f"http://127.0.0.1:{porta}"
     UNIDADES.update(_unidades_rede())
     try:
@@ -767,7 +775,7 @@ def main():
     print("=" * 64)
     if not analise.ESTADO.resultado:
         analise.iniciar(cfg)
-    if "--sem-navegador" not in sys.argv:
+    if "--sem-navegador" not in sys.argv and not DEMO_ONLINE:
         threading.Timer(1.0, lambda: webbrowser.open(url)).start()
     try:
         srv.serve_forever()
