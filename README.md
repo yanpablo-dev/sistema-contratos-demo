@@ -1,8 +1,11 @@
 # Sistema de Gestão de Contratos
 
 [![Testes](https://github.com/yanpablo-dev/sistema-contratos-demo/actions/workflows/testes.yml/badge.svg)](https://github.com/yanpablo-dev/sistema-contratos-demo/actions/workflows/testes.yml)
+[![Demo online](https://img.shields.io/badge/demo-online-46E3B7?logo=render&logoColor=white)](https://sistema-contratos-demo.onrender.com)
 
 Sistema web para escritórios de contabilidade. Ele **gera, organiza e acompanha** contratos, propostas comerciais e documentos de cobrança. Os documentos saem prontos em **Word e PDF**, no padrão visual do escritório, e a carteira de clientes fica num painel único.
+
+> 🚀 **Demonstração online:** **https://sistema-contratos-demo.onrender.com** — sem login; a integração com o Contask e o Autentique fica desativada. Os dados são fictícios e voltam ao estado inicial a cada reinício. No plano gratuito do Render, o primeiro acesso depois de um tempo parado pode levar até 1 minuto.
 
 > \*\*Versão de demonstração.\*\* O sistema original está em uso num escritório de contabilidade. Nesta versão, a empresa ("Alfa Contabilidade e Auditoria"), as pessoas, os CNPJs e os endereços são \*\*fictícios\*\*.
 
