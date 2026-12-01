@@ -356,7 +356,8 @@ class Manipulador(BaseHTTPRequestHandler):
         return host in ("127.0.0.1", "localhost") or host == meu_host
 
     def _local(self):
-        return self.client_address[0] in ("127.0.0.1", "::1")
+        # na demonstração online o proxy da hospedagem também chega por 127.0.0.1: ninguém é "local"
+        return not DEMO_ONLINE and self.client_address[0] in ("127.0.0.1", "::1")
 
     def _usuario(self):
         """Nome de quem está usando: o próprio Windows (local) ou o nome informado na tela (rede)."""
