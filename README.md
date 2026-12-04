@@ -9,6 +9,12 @@ Sistema web para escritórios de contabilidade. Ele **gera, organiza e acompanha
 
 > \*\*Versão de demonstração.\*\* O sistema original está em uso num escritório de contabilidade. Nesta versão, a empresa ("Alfa Contabilidade e Auditoria"), as pessoas, os CNPJs e os endereços são \*\*fictícios\*\*.
 
+## Em ação
+
+Geração de um contrato a partir do modelo: o cliente vem da carteira, os campos são preenchidos e a prévia do documento se atualiza ao vivo.
+
+![Demonstração: gerando um contrato com prévia ao vivo](docs/demonstracao.gif)
+
 ## O problema
 
 O escritório guardava centenas de contratos em pastas de rede, com nomes de arquivo sem padrão. Cada documento era redigido à mão, copiando um contrato antigo. Ninguém sabia com facilidade quais clientes ativos estavam sem contrato, nem em que etapa estava a cobrança de cada inadimplente.
